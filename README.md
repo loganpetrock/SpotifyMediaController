@@ -47,7 +47,7 @@ The Waveshare LCD plugs directly onto the Pico's 40-pin header. No additional wi
 
 | Pin | Button | Action |
 |---|---|---|
-| GP15 | A | Like current song |
+| GP15 | A | Like current song (to be fixed) |
 | GP17 | B | Mute toggle |
 | GP19 | X | Backlight toggle |
 | GP21 | Y | Unassigned |
@@ -148,15 +148,6 @@ The firmware polls Spotify every 10–15 seconds. Running at 3 seconds with mult
 3. Copy libraries to `lib/`
 4. Copy `code.py` and `settings.py` to root
 5. Pico runs `code.py` automatically on every boot
-
----
-
-## Known issues
-
-- Encoder direction detection is unreliable on this EC11 variant — encoder removed from final build in favor of LCD joystick
-- Spotify `like` endpoint returns 403 intermittently — requires `user-library-modify` scope and periodic re-authorization
-- NTP time sync requires Wi-Fi — time shows `--:--` until connected
-- Backlight is binary on/off — true PWM dimming not implemented
 
 ---
 
