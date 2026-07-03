@@ -1,4 +1,9 @@
 settings.py
-__pycache__/
-*.pyc
-.DS_Store
+settings.toml
+System Volume Information/
+.fseventsd/
+.Trashes/
+.Trash-1000
+.metadata_never_index
+sd/
+boot_out.txt
