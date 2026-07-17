@@ -145,8 +145,20 @@ print("Buttons initialized")
 
 # ── Wi-Fi ──────────────────────────────────────────────────────────
 print("Connecting to Wi-Fi...")
-wifi.radio.connect(settings.WIFI_SSID, settings.WIFI_PASSWORD)
-print("Connected:", wifi.radio.ipv4_address)
+max_attempts = 5
+for attempt in range(max_attempts):
+    try:
+        wifi.radio.connect(settings.WIFI_SSID, settings.WIFI_PASSWORD)
+        if wifi.radio.ipv4_address:
+            print("Connected:", wifi.radio.ipv4_address)
+            break
+    except Exception as e:
+        print("Attempt", attempt + 1, "failed:", e)
+        time.sleep(2)
+else:
+    print("Wi-Fi failed after all attempts — rebooting")
+    import microcontroller
+    microcontroller.reset()
 
 pool = socketpool.SocketPool(wifi.radio)
 ssl_ctx = ssl.create_default_context()
